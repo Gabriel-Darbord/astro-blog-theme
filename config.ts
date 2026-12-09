@@ -62,11 +62,23 @@ export interface BlogConfig {
 	 * A new name adds a variable that a post's own components can use.
 	 */
 	colours?: { light?: Record<string, string>; dark?: Record<string, string> };
+	/**
+	 * A module of the site, from its root (such as `./src/markdown.ts`), whose default export gives the Markdown
+	 * of the site's MDX components, for the copy of a post that agents read: see `MarkdownComponents`.
+	 * A component it does not name stays as written.
+	 */
+	markdownComponents?: string;
 	/** Words of the interface to change, over those of `lang`. */
 	strings?: Partial<Strings>;
 }
 
 export const defineBlogConfig = (config: BlogConfig) => config;
+
+/**
+ * For each MDX component by name, the Markdown that stands for it in the copy of a post agents read:
+ * given its attributes (strings only) and the text between its tags.
+ */
+export type MarkdownComponents = Record<string, (props: Record<string, string>, children: string) => string>;
 
 export type ResolvedConfig = Omit<BlogConfig, 'strings' | 'palette' | 'links' | 'tagline'> & {
 	tagline: string;

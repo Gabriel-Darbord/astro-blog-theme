@@ -15,6 +15,7 @@ export { defineBlogConfig } from './config.ts';
 export type { BlogConfig, Colour, KindConfig, LinkConfig } from './config.ts';
 
 const VIRTUAL = 'virtual:astro-blog-theme/config';
+const VIRTUAL_MD = 'virtual:astro-blog-theme/markdown';
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 /** Every page of the blog, as [route, file of this package]. */
@@ -58,7 +59,10 @@ export default function blogTheme(options: BlogConfig): AstroIntegration {
 	return {
 		name: 'astro-blog-theme',
 		hooks: {
-			'astro:config:setup': ({ updateConfig, injectRoute }) => {
+			'astro:config:setup': ({ config: astroConfig, updateConfig, injectRoute }) => {
+				const components = options.markdownComponents
+					? `export { default } from ${JSON.stringify(fileURLToPath(new URL(options.markdownComponents, astroConfig.root)))};`
+					: 'export default {};';
 				for (const [pattern, file] of ROUTES) injectRoute({ pattern, entrypoint: here(file) });
 				updateConfig({
 					trailingSlash: 'ignore',
@@ -67,8 +71,8 @@ export default function blogTheme(options: BlogConfig): AstroIntegration {
 						plugins: [
 							{
 								name: 'astro-blog-theme-config',
-								resolveId: (id) => (id === VIRTUAL ? '\0' + VIRTUAL : undefined),
-								load: (id) => (id === '\0' + VIRTUAL ? module : undefined),
+								resolveId: (id) => (id === VIRTUAL || id === VIRTUAL_MD ? '\0' + id : undefined),
+								load: (id) => (id === '\0' + VIRTUAL ? module : id === '\0' + VIRTUAL_MD ? components : undefined),
 							},
 						],
 						// Mermaid is the one large chunk, and only pages with a diagram load it.
@@ -105,7 +109,10 @@ export default function blogTheme(options: BlogConfig): AstroIntegration {
 			'astro:config:done': ({ injectTypes }) => {
 				injectTypes({
 					filename: 'config.d.ts',
-					content: `declare module '${VIRTUAL}' {\n\tconst config: import('@gabriel-darbord/astro-blog-theme/config').ResolvedConfig;\n\texport default config;\n}\n`,
+					content: [
+						`declare module '${VIRTUAL}' {\n\tconst config: import('@gabriel-darbord/astro-blog-theme/config').ResolvedConfig;\n\texport default config;\n}`,
+						`declare module '${VIRTUAL_MD}' {\n\tconst components: import('@gabriel-darbord/astro-blog-theme/config').MarkdownComponents;\n\texport default components;\n}`,
+					].join('\n') + '\n',
 				});
 			},
 			'astro:build:done': async ({ dir, logger }) => {

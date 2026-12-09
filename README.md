@@ -90,3 +90,14 @@ draft: true           # optional: shown by the dev server only
 ```
 
 A post's own components (an MDX post importing them) can use the palette's named colours: `var(--c-blue)`, `--c-green`, `--c-mauve`, `--c-peach`, `--c-red`, `--c-yellow`, `--c-teal`, `--c-pink`, and `--bg`, `--surface`, `--text`, `--muted`, `--border`, `--accent`, `--on-colour` (text on a named colour). `colours` changes any of them for one site, by day and by night, and may add new ones.
+
+The copy of a post that agents read (`.md`, `llms-full.txt`) is its source, so an MDX component shows there as its tag. `markdownComponents` names a module of the site whose default export gives each component's Markdown:
+
+```ts
+// blog.config.ts: markdownComponents: './src/markdown.ts'
+import type { MarkdownComponents } from '@gabriel-darbord/astro-blog-theme/config';
+
+export default {
+	Term: ({ id }, text) => `[${text}](/glossary/#${id})`,
+} satisfies MarkdownComponents;
+```
