@@ -26,6 +26,8 @@ npm install astro git+https://github.com/Gabriel-Darbord/astro-blog-theme.git#v0
 
 Over `https`, a CI runner without SSH keys installs it too.
 
+To move to another tag, npm 12 needs it in three places: change the tag in `package.json` and in the root entry of `package-lock.json`, delete the lock's `node_modules/@gabriel-darbord/astro-blog-theme` entry, then `npm install`.
+
 `blog.config.ts`:
 
 ```ts
