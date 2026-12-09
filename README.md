@@ -14,11 +14,17 @@ What a site gets from it:
 
 ## Use
 
-```sh
-npm install astro github:Gabriel-Darbord/astro-blog-theme#v0.1.0
+The theme is not on the npm registry: a site depends on a tag of this repository. npm 12 fetches a git dependency only when the site allows it, in its `.npmrc`:
+
+```ini
+allow-git=root
 ```
 
-The theme is not on the npm registry: a site depends on a tag of this repository.
+```sh
+npm install astro git+https://github.com/Gabriel-Darbord/astro-blog-theme.git#v0.1.0
+```
+
+Over `https`, a CI runner without SSH keys installs it too.
 
 `blog.config.ts`:
 
