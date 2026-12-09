@@ -1,6 +1,6 @@
 # astro-blog-theme
 
-An [Astro](https://astro.build) blog theme, extracted from [evref-bl.github.io](https://github.com/Evref-BL/evref-bl.github.io) so that several blogs share one design and its fixes.
+The [Astro](https://astro.build) theme I use to make simple blogs: a site gives its settings and its posts, the theme does the rest.
 
 What a site gets from it:
 
@@ -8,9 +8,9 @@ What a site gets from it:
 - Posts in Markdown or MDX: code blocks (Expressive Code), Mermaid diagrams, draw.io figures that follow the theme, citations from a BibTeX file in IEEE style.
 - A table of contents built from the post, previous and next in a series, reading time.
 - RSS, sitemap, and for agents: every post as Markdown at its path plus `.md`, `/llms.txt`, `/llms-full.txt`.
-- Two palettes, each in light and dark: `evref` and `catppuccin` (Latte and Mocha). The reader picks dark, light or auto.
+- Two palettes, each in light and dark: `default` (a light page, and VS Code's Dark Modern by night) and `catppuccin` (Latte and Mocha). The reader picks light, dark or auto.
 - English or French, and any word of the interface replaced through `strings`.
-- A base path, for a site served under a project's path (GitLab Pages).
+- A base path, for a site served under a sub-path, as GitLab Pages does.
 
 ## Use
 
@@ -21,7 +21,7 @@ allow-git=root
 ```
 
 ```sh
-npm install astro git+https://github.com/Gabriel-Darbord/astro-blog-theme.git#v0.1.0
+npm install astro git+https://github.com/Gabriel-Darbord/astro-blog-theme.git#v0.2.0
 ```
 
 Over `https`, a CI runner without SSH keys installs it too.

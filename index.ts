@@ -37,7 +37,7 @@ const ROUTES: [string, string][] = [
 ];
 
 const CODE_THEMES = {
-	evref: ['github-light', 'dark-plus'],
+	default: ['github-light', 'dark-plus'],
 	catppuccin: ['catppuccin-latte', 'catppuccin-mocha'],
 };
 

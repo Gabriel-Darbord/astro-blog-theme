@@ -2,8 +2,8 @@
    Every palette defines the same variables: the page's colours, and named colours (--c-*)
    that kinds of post and a post's own figures use. */
 
-/* Evref: a light page, and VS Code's Dark Modern by night. */
-:root[data-palette='evref'] {
+/* Default: a light page, and VS Code's Dark Modern by night. */
+:root[data-palette='default'] {
 	--bg: #fbfbfa;
 	--surface: #ffffff;
 	--text: #1d2026;
@@ -23,7 +23,7 @@
 	--on-colour: #ffffff;
 	color-scheme: light;
 }
-:root[data-palette='evref'][data-theme='dark'] {
+:root[data-palette='default'][data-theme='dark'] {
 	--bg: #1f1f1f;
 	--surface: #252526;
 	--text: #cccccc;

@@ -54,8 +54,8 @@ export interface BlogConfig {
 		/** "GitHub", "GitLab". */
 		host: string;
 	};
-	/** The colours. `catppuccin` is Latte by day and Mocha by night. */
-	palette?: 'evref' | 'catppuccin';
+	/** The colours. `default` is a light page by day and VS Code's Dark Modern by night; `catppuccin` is Latte by day and Mocha by night. */
+	palette?: 'default' | 'catppuccin';
 	/** Words of the interface to change, over those of `lang`. */
 	strings?: Partial<Strings>;
 }
@@ -76,7 +76,7 @@ export function resolve(config: BlogConfig): ResolvedConfig {
 	return {
 		...config,
 		tagline: config.tagline ?? config.description,
-		palette: config.palette ?? 'evref',
+		palette: config.palette ?? 'default',
 		links: config.links ?? [],
 		strings: { ...STRINGS[config.lang], ...config.strings },
 		kindNames,
