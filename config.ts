@@ -56,6 +56,12 @@ export interface BlogConfig {
 	};
 	/** The colours. `default` is a light page by day and VS Code's Dark Modern by night; `catppuccin` is Latte by day and Mocha by night. */
 	palette?: 'default' | 'catppuccin';
+	/**
+	 * Colours over the palette's, by day and by night: a variable's name without its dashes and its
+	 * value, such as `{ light: { accent: '#4438b7', 'c-blue': '#372e95' }, dark: { … } }`.
+	 * A new name adds a variable that a post's own components can use.
+	 */
+	colours?: { light?: Record<string, string>; dark?: Record<string, string> };
 	/** Words of the interface to change, over those of `lang`. */
 	strings?: Partial<Strings>;
 }

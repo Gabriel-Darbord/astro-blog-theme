@@ -38,6 +38,7 @@ export default defineBlogConfig({
 	description: 'What this blog is about, in one sentence.',
 	lang: 'en',
 	palette: 'catppuccin',
+	colours: { light: { accent: '#4438b7' }, dark: { accent: '#a9a3e6' } }, // optional: over the palette's
 	kinds: {
 		guide: { label: 'Guide', plural: 'Guides', path: 'guides', intro: 'How to do something.', colour: 'green' },
 		news: { label: 'News', plural: 'News', path: 'news', intro: 'Announcements.', colour: 'peach' },
@@ -88,4 +89,4 @@ draft: true           # optional: shown by the dev server only
 ---
 ```
 
-A post's own components (an MDX post importing them) can use the palette's named colours: `var(--c-blue)`, `--c-green`, `--c-mauve`, `--c-peach`, `--c-red`, `--c-yellow`, `--c-teal`, `--c-pink`, and `--bg`, `--surface`, `--text`, `--muted`, `--border`, `--accent`, `--on-colour` (text on a named colour).
+A post's own components (an MDX post importing them) can use the palette's named colours: `var(--c-blue)`, `--c-green`, `--c-mauve`, `--c-peach`, `--c-red`, `--c-yellow`, `--c-teal`, `--c-pink`, and `--bg`, `--surface`, `--text`, `--muted`, `--border`, `--accent`, `--on-colour` (text on a named colour). `colours` changes any of them for one site, by day and by night, and may add new ones.

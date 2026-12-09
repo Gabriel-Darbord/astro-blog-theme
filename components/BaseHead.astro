@@ -19,6 +19,19 @@ interface Props {
 const { title, description, image, type = 'website', canonical = true } = Astro.props;
 const canonicalURL = canonical ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
+
+// The site's own colours. `html:root` outranks the palette's `:root`, wherever the browser meets the rule.
+const name = /^[a-z][a-z0-9-]*$/;
+const block = (selector: string, colours: Record<string, string> = {}) => {
+	const lines = Object.entries(colours).map(([key, value]) => {
+		if (!name.test(key) || /[;{}<]/.test(value)) throw new Error(`astro-blog-theme: colour ${key}: ${value} is not a CSS variable and value`);
+		return `--${key}:${value};`;
+	});
+	return lines.length ? `${selector}{${lines.join('')}}` : '';
+};
+const colours = config.colours
+	? block('html:root[data-palette]', config.colours.light) + block("html:root[data-palette][data-theme='dark']", config.colours.dark)
+	: '';
 ---
 
 <meta charset="utf-8" />
@@ -28,6 +41,7 @@ const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL(url('/rss.xml'), Astro.site)} />
 <meta name="generator" content={Astro.generator} />
 <Font cssVariable="--font-atkinson" preload />
+{colours && <style is:inline set:html={colours} />}
 {canonicalURL && <link rel="canonical" href={canonicalURL} />}
 
 <title>{fullTitle}</title>
