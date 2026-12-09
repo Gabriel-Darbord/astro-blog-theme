@@ -1,0 +1,26 @@
+---
+import PostList from '../../components/PostList.astro';
+import config from 'virtual:astro-blog-theme/config';
+import Base from '../../layouts/Base.astro';
+import { getPosts, url } from '../../lib/posts';
+
+const t = config.strings;
+const kinds = Object.values(config.kinds);
+
+const posts = await getPosts();
+---
+
+<Base title={t.allPosts} description={t.allPostsDescription}>
+	<h1>{t.allPosts}</h1>
+	<p class="page-intro">
+		{t.newestFirstOnly} {
+			kinds.map((kind, i, all) => (
+				<>
+					{i > 0 && (i === all.length - 1 ? ` ${t.or} ` : ', ')}
+					<a href={url(`/${kind.path}/`)}>{kind.plural.toLowerCase()}</a>
+				</>
+			))
+		}, {t.orByTag} <a href={url('/tags/')}>{t.tag}</a>.
+	</p>
+	<PostList posts={posts} byYear />
+</Base>

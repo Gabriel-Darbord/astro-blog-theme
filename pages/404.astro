@@ -1,0 +1,11 @@
+---
+import config from 'virtual:astro-blog-theme/config';
+import { url } from '../lib/posts';
+const t = config.strings;
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={t.notFound} description={t.notFoundText} canonical={false}>
+	<h1>{t.notFound}</h1>
+	<p>{t.notFoundText} <a href={url('/posts/')}>{t.seeAllPosts}</a> {t.or} <a href={url('/search/')}>{t.search.toLowerCase()}</a>.</p>
+</Base>

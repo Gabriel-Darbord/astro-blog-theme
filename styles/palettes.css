@@ -1,0 +1,87 @@
+/* The palettes. <html data-palette> picks one; <html data-theme> picks day or night.
+   Every palette defines the same variables: the page's colours, and named colours (--c-*)
+   that kinds of post and a post's own figures use. */
+
+/* Evref: a light page, and VS Code's Dark Modern by night. */
+:root[data-palette='evref'] {
+	--bg: #fbfbfa;
+	--surface: #ffffff;
+	--text: #1d2026;
+	--muted: #5c6370;
+	--border: #e3e4e8;
+	--accent: #1f5fbf;
+	--accent-soft: #e8effa;
+	--code-bg: #f2f3f5;
+	--c-blue: #1f5fbf;
+	--c-green: #1f7a4d;
+	--c-mauve: #8a4bd1;
+	--c-peach: #b4580f;
+	--c-red: #c4314b;
+	--c-yellow: #9a6b00;
+	--c-teal: #0f7b7b;
+	--c-pink: #b83280;
+	--on-colour: #ffffff;
+	color-scheme: light;
+}
+:root[data-palette='evref'][data-theme='dark'] {
+	--bg: #1f1f1f;
+	--surface: #252526;
+	--text: #cccccc;
+	--muted: #9d9d9d;
+	--border: #3c3c3c;
+	--accent: #4daafc;
+	--accent-soft: #263445;
+	--code-bg: #2d2d2d;
+	--c-blue: #4daafc;
+	--c-green: #73c991;
+	--c-mauve: #c586c0;
+	--c-peach: #ce9178;
+	--c-red: #f14c4c;
+	--c-yellow: #dcdcaa;
+	--c-teal: #4ec9b0;
+	--c-pink: #d670d6;
+	--on-colour: #1f1f1f;
+	color-scheme: dark;
+}
+
+/* Catppuccin: Latte by day, Mocha by night. https://catppuccin.com/palette */
+:root[data-palette='catppuccin'] {
+	--bg: #eff1f5;
+	--surface: #e6e9ef;
+	--text: #4c4f69;
+	--muted: #6c6f85;
+	--border: #ccd0da;
+	--accent: #1e66f5;
+	--accent-soft: #dce0e8;
+	--code-bg: #e6e9ef;
+	--c-blue: #1e66f5;
+	--c-green: #40a02b;
+	--c-mauve: #8839ef;
+	--c-peach: #fe640b;
+	--c-red: #d20f39;
+	--c-yellow: #df8e1d;
+	--c-teal: #179299;
+	--c-pink: #ea76cb;
+	--on-colour: #eff1f5;
+	color-scheme: light;
+}
+:root[data-palette='catppuccin'][data-theme='dark'] {
+	--bg: #1e1e2e;
+	--surface: #181825;
+	--text: #cdd6f4;
+	--muted: #a6adc8;
+	--border: #313244;
+	--accent: #89b4fa;
+	--accent-soft: #313244;
+	--code-bg: #181825;
+	--c-blue: #89b4fa;
+	--c-green: #a6e3a1;
+	--c-mauve: #cba6f7;
+	--c-peach: #fab387;
+	--c-red: #f38ba8;
+	--c-yellow: #f9e2af;
+	--c-teal: #94e2d5;
+	--c-pink: #f5c2e7;
+	--on-colour: #11111b;
+	color-scheme: dark;
+}

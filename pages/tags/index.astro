@@ -1,0 +1,15 @@
+---
+import config from 'virtual:astro-blog-theme/config';
+import TagList from '../../components/TagList.astro';
+import Base from '../../layouts/Base.astro';
+import { countTags, getPosts } from '../../lib/posts';
+
+const counts = countTags(await getPosts());
+const t = config.strings;
+---
+
+<Base title={t.tags} description={t.tagsDescription}>
+	<h1>{t.tags}</h1>
+	<p class="page-intro">{t.tagsIntro}</p>
+	<TagList tags={counts.map(([tag]) => tag)} counts={new Map(counts)} />
+</Base>

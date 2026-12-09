@@ -1,0 +1,37 @@
+---
+import config from 'virtual:astro-blog-theme/config';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/posts';
+
+const t = config.strings;
+---
+
+<Base title={t.search} description={t.searchAll}>
+	<link slot="head" href={url('/pagefind/pagefind-component-ui.css')} rel="stylesheet" />
+	<h1>{t.search}</h1>
+	<div id="search">
+		<pagefind-input autofocus placeholder={t.searchPosts}></pagefind-input>
+		<pagefind-filter-dropdown filter="kind" label={t.kind}></pagefind-filter-dropdown>
+		<pagefind-summary></pagefind-summary>
+		<pagefind-results show-sub-results max-sub-results="3"></pagefind-results>
+	</div>
+	<noscript>{t.searchNeedsScript}</noscript>
+	<p class="dev-note" hidden set:html={t.searchDevNote} />
+</Base>
+
+<script>
+	// Pagefind writes this file after the Astro build, so Vite must not resolve it.
+	const url = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pagefind/pagefind-component-ui.js`;
+	import(/* @vite-ignore */ url).catch(() => {
+		document.querySelector<HTMLElement>('#search')!.hidden = true;
+		document.querySelector<HTMLElement>('.dev-note')!.hidden = false;
+	});
+</script>
+
+<style is:global>
+	#search {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+	}
+</style>
